@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aimee A. — Social Media Manager & Admin VA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF7F2;
+    --warm-white: #FFFDF9;
+    --ink: #1A1714;
+    --ink-soft: #4A4540;
+    --ink-muted: #8A8078;
+    --accent: #C4773A;
+    --accent-light: #F0DBC8;
+    --accent-dark: #8B4E1E;
+    --gold: #D4A853;
+    --border: rgba(26,23,20,0.1);
+    --border-soft: rgba(26,23,20,0.06);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--ink);
+    color: var(--cream) !important;
+    padding: 0.5rem 1.4rem;
+    border-radius: 2rem;
+    font-size: 0.82rem !important;
+    letter-spacing: 0.06em;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent) !important; color: var(--cream) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(8rem, 18vw, 20rem);
+    font-weight: 700;
+    color: rgba(196,119,58,0.055);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -0.04em;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6rem; align-items: center;
+    position: relative; z-index: 1;
+    width: 100%;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-tagline {
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    max-width: 440px;
+    font-weight: 300;
+  }
+  .hero-ctas {
+    display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.85rem 2rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+  .btn-secondary {
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 400;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover { color: var(--accent); border-color: var(--accent); }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    overflow: hidden;
+    margin-top: 2.5rem;
+  }
+  .stat-item {
+    background: var(--warm-white);
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--ink);
+    display: block;
+    line-height: 1.1;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 0.3rem;
+  }
+  .hero-right {
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .hero-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 1.75rem;
+  }
+  .hero-card-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-muted);
+    margin-bottom: 0.75rem;
+  }
+  .jss-bar-wrap {
+    background: var(--accent-light);
+    border-radius: 2rem;
+    height: 8px;
+    overflow: hidden;
+    margin: 0.5rem 0 0.75rem;
+  }
+  .jss-bar {
+    height: 100%;
+    width: 98%;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    border-radius: 2rem;
+  }
+  .jss-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+  }
+  .badge-row {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;
+  }
+  .badge {
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.3rem 0.75rem;
+    border-radius: 2rem;
+  }
+  .badge.dark { background: var(--ink); color: var(--cream); }
+  .stars { color: var(--gold); font-size: 1rem; letter-spacing: 0.1em; }
+
+  /* SECTION SHARED */
+  section { padding: 7rem 4rem; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    max-width: 520px;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* SERVICES */
+  .services-bg { background: var(--warm-white); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .service-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 2rem 1.75rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(196,119,58,0.1);
+  }
+  .service-icon {
+    width: 44px; height: 44px;
+    background: var(--accent-light);
+    border-radius: 0.75rem;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+    font-size: 1.2rem;
+  }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .service-card p {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+  .service-tags {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin-top: 1.25rem;
+  }
+  .service-tag {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2rem;
+    background: var(--warm-white);
+  }
+
+  /* WORK HISTORY */
+  .work-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .work-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 1.75rem;
+    transition: transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .work-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .work-card:hover { transform: translateY(-2px); }
+  .work-card:hover::before { opacity: 1; }
+  .work-card-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+  .work-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+    max-width: 75%;
+  }
+  .work-rating {
+    display: flex; align-items: center; gap: 0.3rem;
+    font-size: 0.82rem;
+    color: var(--gold);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .work-meta {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    margin-bottom: 1rem;
+  }
+  .work-review {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    line-height: 1.65;
+    padding-left: 1rem;
+    border-left: 2px solid var(--accent-light);
+    margin-bottom: 1rem;
+  }
+  .work-footer {
+    display: flex; gap: 1.25rem;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-soft);
+  }
+  .work-footer span { display: flex; align-items: center; gap: 0.3rem; }
+
+  /* TESTIMONIALS */
+  .testimonials-bg { background: var(--ink); }
+  .testimonials-bg .section-label { color: var(--gold); }
+  .testimonials-bg .section-title { color: var(--cream); }
+  .testimonials-bg .section-sub { color: rgba(250,247,242,0.6); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+  .testimonial-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 1rem;
+    padding: 2rem;
+    transition: background 0.2s;
+  }
+  .testimonial-card:hover { background: rgba(255,255,255,0.08); }
+  .testimonial-card.featured {
+    background: var(--accent);
+    border-color: transparent;
+    grid-column: span 2;
+  }
+  .t-stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 0.15em; margin-bottom: 1rem; }
+  .t-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-style: italic;
+    line-height: 1.7;
+    color: rgba(250,247,242,0.9);
+    margin-bottom: 1.5rem;
+  }
+  .testimonial-card.featured .t-quote { color: var(--cream); font-size: 1.15rem; }
+  .t-source {
+    font-size: 0.8rem;
+    color: rgba(250,247,242,0.5);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .testimonial-card.featured .t-source { color: rgba(255,253,249,0.75); }
+
+  /* TOOLS */
+  .tools-bg { background: var(--cream); }
+  .tools-grid {
+    display: flex; flex-wrap: wrap; gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+  .tool-chip {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.87rem;
+    font-weight: 400;
+    color: var(--ink-soft);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .tool-chip:hover { border-color: var(--accent); color: var(--accent-dark); }
+  .tool-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.5;
+  }
+
+  /* INSIGHTS */
+  .insights-strip {
+    background: var(--accent-light);
+    padding: 2.5rem 4rem;
+  }
+  .insights-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; gap: 3rem; flex-wrap: wrap;
+  }
+  .insights-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent-dark);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .insights-tags {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+  }
+  .insight-tag {
+    background: var(--warm-white);
+    color: var(--accent-dark);
+    font-size: 0.82rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 2rem;
+    border: 1px solid rgba(196,119,58,0.2);
+  }
+  .insight-count {
+    background: var(--accent);
+    color: var(--cream);
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.1rem 0.45rem;
+    border-radius: 2rem;
+    margin-left: 0.25rem;
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    background: var(--warm-white);
+    padding: 7rem 4rem;
+  }
+  .cta-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+  .cta-left h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+  }
+  .cta-left h2 em { font-style: italic; color: var(--accent); }
+  .cta-left p {
+    font-size: 1rem;
+    color: var(--ink-soft);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  .cta-right {
+    background: var(--ink);
+    border-radius: 1.25rem;
+    padding: 2.5rem;
+    color: var(--cream);
+  }
+  .cta-right h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+  }
+  .cta-right p {
+    font-size: 0.9rem;
+    color: rgba(250,247,242,0.6);
+    margin-bottom: 1.75rem;
+    font-weight: 300;
+  }
+  .cta-contact-items { display: flex; flex-direction: column; gap: 0.75rem; }
+  .cta-contact-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.9rem;
+    color: rgba(250,247,242,0.8);
+  }
+  .cta-contact-icon {
+    width: 32px; height: 32px;
+    border-radius: 0.5rem;
+    background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .cta-btn-wrap { margin-top: 2rem; }
+  .btn-cta {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--cream);
+    padding: 0.9rem 2.25rem;
+    border-radius: 2rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-cta:hover { background: var(--gold); transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: rgba(250,247,242,0.5);
+    padding: 2rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.82rem;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--cream);
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+  }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    text-decoration: none;
+    color: rgba(250,247,242,0.5);
+    transition: color 0.2s;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-bg-text { display: none; }
+    .cta-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .testimonial-card.featured { grid-column: span 1; }
+    .insights-strip { padding: 2rem 1.5rem; }
+    .cta-section { padding: 5rem 1.5rem; }
+    footer { padding: 1.5rem; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+    .work-header { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-badge { animation: fadeUp 0.6s ease both; }
+  .hero-name { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-tagline { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-ctas { animation: fadeUp 0.6s 0.3s ease both; }
+  .hero-stats { animation: fadeUp 0.6s 0.4s ease both; }
+  .hero-right { animation: fadeUp 0.6s 0.25s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Aimee A.</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#contact" class="nav-cta">Let's Work Together</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">Aimee</div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">Top Rated · 98% Job Success</div>
+      <h1 class="hero-name">
+        Social Media <em>Manager</em><br>& Admin VA
+      </h1>
+      <p class="hero-tagline">
+        I help coaches and personal brands stay consistent online and turn their content into real business results — without the overwhelm.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn-primary">Work With Me</a>
+        <a href="#work" class="btn-secondary">View My Work →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">$20K+</span>
+          <span class="stat-label">Total Earned</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">27</span>
+          <span class="stat-label">Jobs Completed</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">3,366</span>
+          <span class="stat-label">Hours Worked</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hero-card-label">Job Success Score</div>
+        <div class="jss-num">98%</div>
+        <div class="jss-bar-wrap"><div class="jss-bar"></div></div>
+        <div style="font-size:0.82rem;color:var(--ink-muted);">Top 3% of social media managers on Upwork</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">Client Recognition Tags</div>
+        <div class="badge-row">
+          <span class="badge">Clear Communicator ×6</span>
+          <span class="badge">Committed to Quality ×4</span>
+          <span class="badge">Collaborative ×3</span>
+          <span class="badge">Detail Oriented ×3</span>
+          <span class="badge">Solution Oriented ×2</span>
+          <span class="badge">Accountable ×2</span>
+        </div>
+      </div>
+      <div class="hero-card" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+        <div>
+          <div class="hero-card-label" style="margin-bottom:0.3rem;">Overall Rating</div>
+          <div style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;line-height:1;">5.0</div>
+          <div class="stars">★★★★★</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:0.82rem;color:var(--ink-muted);">Across all contracts</div>
+          <div class="badge dark" style="margin-top:0.5rem;display:inline-block;">Top Rated</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-bg" id="services">
+  <div class="section-inner">
+    <span class="section-label">What I Do</span>
+    <h2 class="section-title">Two skill sets,<br>one seamless hire</h2>
+    <p class="section-sub">No need to manage multiple freelancers. I combine social media expertise with admin operations so your business runs smoothly in every direction.</p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h3>Social Media Management</h3>
+        <p>From content planning to caption writing to DM management — I build systems that keep you visible and consistent, turning followers into leads.</p>
+        <div class="service-tags">
+          <span class="service-tag">Content Planning</span>
+          <span class="service-tag">Caption Writing</span>
+          <span class="service-tag">DM Management</span>
+          <span class="service-tag">Hashtag Strategy</span>
+          <span class="service-tag">Engagement</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📌</div>
+        <h3>Admin & Operations Support</h3>
+        <p>Inbox chaos, messy calendars, disorganized CRMs — I bring structure to your backend so you can spend your energy where it matters most.</p>
+        <div class="service-tags">
+          <span class="service-tag">Inbox Management</span>
+          <span class="service-tag">Calendar Scheduling</span>
+          <span class="service-tag">CRM Updates</span>
+          <span class="service-tag">Research</span>
+          <span class="service-tag">Workflow Setup</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🚀</div>
+        <h3>Organic Growth Strategy</h3>
+        <p>Built on real engagement, not shortcuts. I craft Instagram strategies that grow audiences authentically and convert them into paying customers.</p>
+        <div class="service-tags">
+          <span class="service-tag">Instagram Growth</span>
+          <span class="service-tag">Audience Building</span>
+          <span class="service-tag">Content Strategy</span>
+          <span class="service-tag">Brand Presence</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">✍️</div>
+        <h3>Content Creation & Scheduling</h3>
+        <p>Strategic content that fits your brand voice, scheduled in advance so you're never scrambling. Consistency is where most businesses lose — I make sure you don't.</p>
+        <div class="service-tags">
+          <span class="service-tag">Canva Graphics</span>
+          <span class="service-tag">Post Scheduling</span>
+          <span class="service-tag">Content Calendar</span>
+          <span class="service-tag">Meta Business Suite</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK HISTORY -->
+<section id="work" style="background:var(--cream);">
+  <div class="section-inner">
+    <div class="work-header">
+      <div>
+        <span class="section-label">Work History</span>
+        <h2 class="section-title">Real projects,<br>real results</h2>
+      </div>
+      <p style="font-size:0.88rem;color:var(--ink-muted);max-width:280px;font-weight:300;line-height:1.6;">All ratings 5.0 ★. All contracts delivered with full client satisfaction.</p>
+    </div>
+    <div class="work-grid">
+
+      <div class="work-card">
+        <div class="work-card-top">
+          <div class="work-card-title">Instagram Management for Growth</div>
+          <div class="work-rating">★ 5.0</div>
+        </div>
+        <div class="work-meta">Mar 2025 – Present · 254 hrs · $2,582.83</div>
+        <div class="work-review">"I mean it when I say I'd give Aimee 6 stars if I could. Since she's been working on my account, I've received numerous compliments on my content, and my engagement is steadily improving. Aimee is a creative and strategic thinker who proactively communicates and comes up with stellar ideas on a regular basis."</div>
+        <div class="badge-row"><span class="badge">Independent Artist</span><span class="badge">Organic Growth</span></div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-top">
+          <div class="work-card-title">Social Media Management Contract</div>
+          <div class="work-rating">★ 5.0</div>
+        </div>
+        <div class="work-meta">Oct 2025 – Present · 299 hrs · $2,995.00</div>
+        <div class="work-review">"Hiring Aimee was one of the best things I did for my small business. She made the social media part of business non-stressful — after months of stagnation, our engagement is finally growing!"</div>
+        <div class="badge-row"><span class="badge">Small Business</span><span class="badge">Engagement Growth</span></div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-top">
+          <div class="work-card-title">Content + Admin VA — Photography Brand</div>
+          <div class="work-rating">★ 5.0</div>
+        </div>
+        <div class="work-meta">Aug 2025 – Feb 2026 · 115 hrs · $1,150.00</div>
+        <div class="work-review">"Aimee was amazing. Her communication was great, she came with a lot of good ideas and strategies. Look forward to working with her again in the future."</div>
+        <div class="badge-row"><span class="badge">Collaborative</span><span class="badge">Solution Oriented</span><span class="badge">Detail Oriented</span></div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-top">
+          <div class="work-card-title">Social Media Content & Engagement</div>
+          <div class="work-rating">★ 5.0</div>
+        </div>
+        <div class="work-meta">Aug 2025 – Present · 163 hrs · $1,625.00</div>
+        <div class="work-review">"Aimee is thoughtful and thorough in her engagement. She plans well and creates professional content. I feel incredibly well with her as my social media manager!"</div>
+        <div class="badge-row"><span class="badge">Content Creation</span><span class="badge">Professional</span></div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-top">
+          <div class="work-card-title">Social Media Marketing</div>
+          <div class="work-rating">★ 5.0</div>
+        </div>
+        <div class="work-meta">Jul 2025 – Feb 2026 · 183 hrs · $1,466.66</div>
+        <div class="work-review">"Aimee does amazing work! Her ideas are fantastic and she is helping me create and maintain my brand and takes all the work out of my socials for me."</div>
+        <div class="badge-row"><span class="badge">Brand Building</span><span class="badge">Strategy</span></div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-top">
+          <div class="work-card-title">Social Media Pro — Instagram</div>
+          <div class="work-rating">★ 5.0</div>
+        </div>
+        <div class="work-meta">Feb 2025 – Oct 2025 · 196 hrs · $1,562.69</div>
+        <div class="work-review">"She have been very cooperative and have brought my vision to life. She works very hard and very detail oriented. I wouldn't be able to get my brand off the ground without her help."</div>
+        <div class="badge-row"><span class="badge">Brand Launch</span><span class="badge">Vision Execution</span></div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-top">
+          <div class="work-card-title">Instagram Profile Optimization</div>
+          <div class="work-rating">★ 5.0</div>
+        </div>
+        <div class="work-meta">Mar 2025 – May 2025 · 77 hrs · $968.10</div>
+        <div class="work-review">"Aimee is really easy to work with — she is a great communicator and extremely organized."</div>
+        <div class="badge-row"><span class="badge">Collaborative</span><span class="badge">Clear Communicator</span><span class="badge">Detail Oriented</span></div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-top">
+          <div class="work-card-title">Help Market My Online Course</div>
+          <div class="work-rating">★ 5.0</div>
+        </div>
+        <div class="work-meta">Feb 2024 – Mar 2024 · 60 hrs · $300.00</div>
+        <div class="work-review">"Aimee really knows what she's doing. She communicates well and I was barely aware of the time difference. She works systematically with a good plan and assimilated the needs of my business and campaign very easily and quickly."</div>
+        <div class="badge-row"><span class="badge">Clear Communicator</span><span class="badge">Reliable</span><span class="badge">Committed to Quality</span></div>
+      </div>
+
+      <div class="work-card">
+        <div class="work-card-top">
+          <div class="work-card-title">Instagram Engagement Specialist</div>
+          <div class="work-rating">★ 5.0</div>
+        </div>
+        <div class="work-meta">May 2025 – Dec 2025 · 99 hrs · $1,184.00</div>
+        <div class="work-review">Delivered consistent, high-quality engagement strategy. Recognized by the client as Committed to Quality, a Clear Communicator, and Accountable for Outcomes.</div>
+        <div class="badge-row"><span class="badge">Committed to Quality</span><span class="badge">Accountable</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS STRIP -->
+<div class="insights-strip">
+  <div class="insights-inner">
+    <div class="insights-label">Client Insights</div>
+    <div class="insights-tags">
+      <span class="insight-tag">Clear Communicator <span class="insight-count">6</span></span>
+      <span class="insight-tag">Committed to Quality <span class="insight-count">4</span></span>
+      <span class="insight-tag">Collaborative <span class="insight-count">3</span></span>
+      <span class="insight-tag">Detail Oriented <span class="insight-count">3</span></span>
+      <span class="insight-tag">Accountable for Outcomes <span class="insight-count">2</span></span>
+      <span class="insight-tag">Solution Oriented <span class="insight-count">2</span></span>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-bg" id="testimonials">
+  <div class="section-inner">
+    <span class="section-label">Client Reviews</span>
+    <h2 class="section-title" style="color:var(--cream);">What clients say</h2>
+    <p class="section-sub">Every single contract closed with a 5-star rating. Here's what clients say about working with me.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card featured">
+        <div class="t-stars">★★★★★★</div>
+        <div class="t-quote">"I mean it when I say I'd give Aimee 6 stars if I could. I'm deeply grateful that I finally found someone with the experience, willingness, and expertise to help me manage and grow my social media presence. As an independent artist, building an organic audience is critical. And after years of struggling to find a social media manager through platforms like Upwork, as well as myriad other channels, I was ready to give up. Then I found Aimee."</div>
+        <div class="t-source">— Instagram Management for Growth · 5.0 · Aug 2025</div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">"Hiring Aimee was one of the best things I did for my small business. She found solutions to problems I didn't know we had! After months of stagnation our engagement is finally growing."</div>
+        <div class="t-source">— Social Media Management Contract · Nov 2025</div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">"She have been very cooperative and have brought my vision to life. She works very hard and very detail oriented. I wouldn't be able to get my brand off the ground without her help."</div>
+        <div class="t-source">— Social Media Pro — Instagram · Aug 2025</div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">"She is the best at what she does, and I really appreciate her."</div>
+        <div class="t-source">— Social Media Pro — Instagram</div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">"Outstanding freelancer. Very knowledgable and committed to her work. I would hire her again."</div>
+        <div class="t-source">— Social Media Manager/Assistant · Dec 2025</div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="t-stars">★★★★★</div>
+        <div class="t-quote">"She works systematically with a good plan and assimilated the needs of my business and campaign very easily and quickly. Her responses were always prompt."</div>
+        <div class="t-source">— Help Market My Online Course · 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools-bg" id="tools">
+  <div class="section-inner">
+    <span class="section-label">Tech Stack</span>
+    <h2 class="section-title">Tools I work with</h2>
+    <p class="section-sub">Proficient in the platforms and tools that power modern social media and virtual assistant workflows.</p>
+    <div class="tools-grid">
+      <div class="tool-chip"><div class="tool-dot"></div>Google Workspace</div>
+      <div class="tool-chip"><div class="tool-dot"></div>Notion</div>
+      <div class="tool-chip"><div class="tool-dot"></div>Trello</div>
+      <div class="tool-chip"><div class="tool-dot"></div>Asana</div>
+      <div class="tool-chip"><div class="tool-dot"></div>Canva</div>
+      <div class="tool-chip"><div class="tool-dot"></div>Meta Business Suite</div>
+      <div class="tool-chip"><div class="tool-dot"></div>Buffer</div>
+      <div class="tool-chip"><div class="tool-dot"></div>Instagram</div>
+      <div class="tool-chip"><div class="tool-dot"></div>Facebook</div>
+      <div class="tool-chip"><div class="tool-dot"></div>CRM Management</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-inner">
+    <div class="cta-left">
+      <span class="section-label">Let's Work Together</span>
+      <h2>Ready to feel <em>organized</em> and visible online?</h2>
+      <p>If you're looking for someone who can keep your business organized AND visible online, I'm here to help. I don't just assist — I become a reliable part of your team.</p>
+      <a href="https://www.upwork.com/freelancers/~01a1d7bfbace855639" target="_blank" class="btn-primary" style="display:inline-block;">Hire Me on Upwork →</a>
+    </div>
+    <div class="cta-right">
+      <h3>Why clients keep working with me</h3>
+      <p>Here's what sets me apart from other freelancers</p>
+      <div class="cta-contact-items">
+        <div class="cta-contact-item">
+          <div class="cta-contact-icon">🧠</div>
+          <span>I think ahead — you won't need to micromanage</span>
+        </div>
+        <div class="cta-contact-item">
+          <div class="cta-contact-icon">⚡</div>
+          <span>I combine content + operations (no need for multiple hires)</span>
+        </div>
+        <div class="cta-contact-item">
+          <div class="cta-contact-icon">📅</div>
+          <span>I help you stay consistent, where most businesses struggle</span>
+        </div>
+        <div class="cta-contact-item">
+          <div class="cta-contact-icon">🌏</div>
+          <span>Based in the Philippines — async-friendly across time zones</span>
+        </div>
+        <div class="cta-contact-item">
+          <div class="cta-contact-icon">⭐</div>
+          <span>98% Job Success Score · Top Rated on Upwork</span>
+        </div>
+      </div>
+      <div class="cta-btn-wrap">
+        <a href="https://www.upwork.com/freelancers/~01a1d7bfbace855639" target="_blank" class="btn-cta">Send Me a Message</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Aimee A.</span>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <span>© 2026 · Social Media Manager & Admin VA</span>
+</footer>
+
+</body>
+</html>
